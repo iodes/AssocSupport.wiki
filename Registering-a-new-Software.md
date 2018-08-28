@@ -36,7 +36,7 @@ AssociationUtility.Register(software);
 ```
 
 ## Multiple Identifiers
-If you need to register multiple extensions in one software,
+If you need to register multiple extensions in one software,  
 You can set icons and commands for each extension like this.
 
 ```csharp
