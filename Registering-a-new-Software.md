@@ -34,3 +34,45 @@ software.Identifiers.Add(new ProgrammaticID
 // This function must be called at the Administrator level.
 AssociationUtility.Register(software);
 ```
+
+## Multiple Identifiers
+If you need to register multiple extensions in one software,
+You can set icons and commands for each extension like this.
+
+```csharp
+// Identifier for MP3
+software.Identifiers.Add(new ProgrammaticID
+{
+    Type = new FileType
+    {
+        Extension = ".mp3",
+        ContentType = "audio/mpeg",
+        PerceivedType = PerceivedTypes.Audio
+    },
+    Command = new ShellCommand
+    {
+        Path = "My App Path",
+        Argument = "%1 -MP3"
+    },
+    Description = "MP3 Audio",
+    Icon = "MP3.ico"
+});
+
+// Identifier for WAV
+software.Identifiers.Add(new ProgrammaticID
+{
+    Type = new FileType
+    {
+        Extension = ".wav",
+        ContentType = "audio/wav",
+        PerceivedType = PerceivedTypes.Audio
+    },
+    Command = new ShellCommand
+    {
+        Path = "My App Path",
+        Argument = "%1 -WAV"
+    },
+    Description = "WAV Audio",
+    Icon = "WAV.ico"
+});
+```
